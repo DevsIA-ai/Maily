@@ -9,10 +9,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --purple-dark:#4a2f5c;
-    --purple:#7c5a96;
-    --purple-mid:#a688c2;
-    --purple-light:#d9c6ea;
+    --purple-dark:#7a2e49;
+    --purple:#b5527a;
+    --purple-mid:#d98aab;
+    --purple-light:#f2cddd;
     --gold:#b8935a;
     --gold-light:#d9bd8a;
     --cream:#faf4ea;
@@ -77,7 +77,7 @@
   /* ---------- LUMINOUS TRANSITION FLASH ---------- */
   #flash{
     position:fixed; inset:0; z-index:60;
-    background:radial-gradient(circle at 50% 50%, #fffaf0 0%, #f4e3bf 35%, #cdaa72 65%, #4a2f5c 100%);
+    background:radial-gradient(circle at 50% 50%, #fffaf0 0%, #f4e3bf 35%, #cdaa72 65%, #7a2e49 100%);
     opacity:0;
     pointer-events:none;
   }
@@ -95,8 +95,8 @@
     width:100%;
     min-height:100vh;
     background:
-      radial-gradient(ellipse at top left, rgba(166,136,194,0.18), transparent 55%),
-      radial-gradient(ellipse at bottom right, rgba(166,136,194,0.18), transparent 55%),
+      radial-gradient(ellipse at top left, rgba(217,138,171,0.18), transparent 55%),
+      radial-gradient(ellipse at bottom right, rgba(217,138,171,0.18), transparent 55%),
       var(--cream);
     color:var(--purple-dark);
     justify-content:center;
@@ -146,7 +146,7 @@
     background:var(--cream);
     padding:38px 26px 46px;
     border:1px solid rgba(184,147,90,0.5);
-    box-shadow:0 20px 60px rgba(74,47,92,0.18);
+    box-shadow:0 20px 60px rgba(122,46,73,0.18);
   }
   .card::before{
     content:"";
@@ -172,7 +172,7 @@
     border:2px solid var(--purple-dark);
     outline:1px solid var(--gold);
     outline-offset:6px;
-    box-shadow:0 10px 26px rgba(74,47,92,0.22);
+    box-shadow:0 10px 26px rgba(122,46,73,0.22);
   }
   .emblem img{
     width:100%; height:100%;
@@ -308,7 +308,7 @@
     border-radius:50%;
     background:radial-gradient(circle at 35% 30%, var(--purple-mid), var(--purple));
     display:flex; align-items:center; justify-content:center;
-    box-shadow:0 6px 14px rgba(124,90,150,0.35), inset 0 -3px 6px rgba(0,0,0,0.15);
+    box-shadow:0 6px 14px rgba(181,82,122,0.35), inset 0 -3px 6px rgba(0,0,0,0.15);
   }
   .actions .circle svg{ width:24px; height:24px; fill:#fff; }
   .actions .txt{
@@ -401,6 +401,16 @@
     letter-spacing:2px;
     border-radius:30px;
   }
+  .modal .m-action-sm{
+    margin-top:10px;
+    padding:8px 20px;
+    font-size:.62rem;
+  }
+  .modal .m-divider-line{
+    width:60px; height:1px;
+    background:var(--gold);
+    margin:16px auto;
+  }
   .modal .close{
     position:absolute; top:12px; right:12px; z-index:20;
     background:var(--purple-dark);
@@ -413,36 +423,13 @@
     display:flex; align-items:center; justify-content:center;
     box-shadow:0 3px 10px rgba(0,0,0,0.3);
   }
-  /* ubicación */
-  .modal .m-map{
-    width:82%; height:190px;
-    border-radius:14px;
-    overflow:hidden;
-    margin:18px auto 4px;
-    position:relative;
-    cursor:pointer;
-    box-shadow:0 8px 22px rgba(74,47,92,0.25);
-    border:3px solid #fff;
-  }
-  .modal .m-map iframe{
-    width:100%; height:100%; border:0;
-    pointer-events:none;
-    filter:saturate(.9);
-  }
-  .modal .m-map .tap-hint{
-    position:absolute; inset:0;
-    display:flex; align-items:flex-end; justify-content:center;
-    background:linear-gradient(transparent 60%, rgba(0,0,0,0.35));
-    color:#fff; font-family:'Cinzel', serif; font-size:.62rem;
-    letter-spacing:1.5px; padding-bottom:8px;
-  }
   /* vestimenta */
   .modal .dress-img{
     width:44%;
     max-width:150px;
     margin:14px auto 0;
     display:block;
-    filter:drop-shadow(0 6px 14px rgba(74,47,92,0.25));
+    filter:drop-shadow(0 6px 14px rgba(122,46,73,0.25));
   }
 
   /* music toggle */
@@ -573,14 +560,16 @@
       <div class="corner-box br"><img src="flor-br.png" alt=""></div>
       <button class="close" onclick="closeModal('ubicacion')">✕</button>
       <div class="modal-inner">
-        <span class="m-tag">UBICACIÓN</span>
-        <h3 class="m-title">Salón Jordán</h3>
+        <span class="m-tag">CEREMONIA</span>
+        <h3 class="m-title" style="font-size:clamp(1.5rem,6vw,1.9rem)">Parroquia de San Pedro</h3>
+        <a class="m-action m-action-sm" href="https://maps.app.goo.gl/yYWsqZ92K9hDdYbE8?g_st=ac" target="_blank" rel="noopener">VER UBICACIÓN</a>
+
+        <div class="m-divider-line"></div>
+
+        <span class="m-tag">RECEPCIÓN</span>
+        <h3 class="m-title" style="font-size:clamp(1.5rem,6vw,1.9rem)">Salón Jordán</h3>
         <p class="m-text">Las Cruces 48, Barrio San Pedro,<br>Chimalhuacán, Estado de México</p>
-        <div class="m-map" onclick="window.open('https://www.google.com/maps/place/Sal%C3%B3n+de+Eventos+Jord%C3%A1n/@19.4216575,-98.950241,17z/data=!3m1!4b1!4m6!3m5!1s0x85d1e395b97b72eb:0x18c9125f30d3b0f9!8m2!3d19.4216575!4d-98.950241!16s%2Fg%2F11b6dkfk30','_blank')">
-          <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-            src="https://www.google.com/maps?q=Sal%C3%B3n%20de%20Eventos%20Jord%C3%A1n%2C%20Las%20Cruces%2048%2C%20Barrio%20San%20Pedro%2C%20Chimalhuac%C3%A1n%2C%20Estado%20de%20M%C3%A9xico&output=embed"></iframe>
-          <span class="tap-hint">TOCA PARA ABRIR EN GOOGLE MAPS</span>
-        </div>
+        <a class="m-action m-action-sm" href="https://www.google.com/maps/place/Sal%C3%B3n+de+Eventos+Jord%C3%A1n/@19.4216575,-98.950241,17z/data=!3m1!4b1!4m6!3m5!1s0x85d1e395b97b72eb:0x18c9125f30d3b0f9!8m2!3d19.4216575!4d-98.950241!16s%2Fg%2F11b6dkfk30" target="_blank" rel="noopener">VER UBICACIÓN</a>
       </div>
     </div></div>
   </div>
