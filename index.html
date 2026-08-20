@@ -41,6 +41,14 @@
     width:100%; height:100%;
     object-fit:cover;
   }
+  #posterOverlay{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    object-fit:cover;
+    z-index:1;
+    transition:opacity .35s ease;
+  }
+  #posterOverlay.hide{ opacity:0; pointer-events:none; }
   #playOverlay{
     position:absolute; z-index:2;
     top:0; left:0; width:100%;
@@ -461,6 +469,7 @@
     <video id="introVideo" playsinline preload="auto" muted poster="poster.jpg">
       <source src="video%20inicio.mp4" type="video/mp4">
     </video>
+    <img id="posterOverlay" src="poster.jpg" alt="">
     <div id="playOverlay">
       <p class="label">Toca para abrir el sobre</p>
     </div>
@@ -634,6 +643,7 @@
 
   const intro = document.getElementById('intro');
   const introVideo = document.getElementById('introVideo');
+  const posterOverlay = document.getElementById('posterOverlay');
   const playOverlay = document.getElementById('playOverlay');
   const flash = document.getElementById('flash');
   const invitation = document.getElementById('invitation');
@@ -643,6 +653,11 @@
     invitation.classList.add('show');
     spawnPetals();
   } else {
+    // el poster se queda visible tapando el negro hasta que el video ya tiene un frame real listo
+    introVideo.addEventListener('playing', () => {
+      posterOverlay.classList.add('hide');
+    });
+
     intro.addEventListener('click', () => {
       introVideo.play().catch(()=>{});
       playOverlay.classList.add('hide');
