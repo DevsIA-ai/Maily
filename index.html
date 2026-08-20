@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Maily Geraldine · XV Años</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple-dark:#4a2f5c;
+    --purple:#7c5a96;
+    --purple-mid:#a688c2;
+    --purple-light:#d9c6ea;
+    --gold:#b8935a;
+    --gold-light:#d9bd8a;
+    --cream:#faf4ea;
+    --cream-2:#f3ead9;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{
+    width:100%; height:100%;
+    background:#111;
+    font-family:'Cormorant Garamond', serif;
+    overflow-x:hidden;
+  }
+  a{text-decoration:none; color:inherit;}
+  button{font-family:inherit; cursor:pointer;}
+
+  /* ---------- INTRO / VIDEO ---------- */
+  #intro{
+    position:fixed; inset:0; width:100vw; height:100vh;
+    background:#000; z-index:50;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+    cursor:pointer;
+  }
+  #intro video{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    object-fit:cover;
+  }
+  #playOverlay{
+    position:absolute; z-index:2;
+    top:0; left:0; width:100%;
+    display:flex; justify-content:center;
+    padding-top:34px;
+    pointer-events:none;
+    transition:opacity .5s ease;
+  }
+  #playOverlay p.label{
+    font-family:'Cinzel', serif;
+    letter-spacing:3px;
+    font-size:13px;
+    text-transform:uppercase;
+    color:#f5ead9;
+    text-shadow:0 1px 10px rgba(0,0,0,0.6);
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ opacity:1; }
+    50%{ opacity:.55; }
+  }
+  #playOverlay.hide{ opacity:0; pointer-events:none; }
+
+  /* ---------- LUMINOUS TRANSITION FLASH ---------- */
+  #flash{
+    position:fixed; inset:0; z-index:60;
+    background:radial-gradient(circle at 50% 50%, #fffaf0 0%, #f4e3bf 35%, #cdaa72 65%, #4a2f5c 100%);
+    opacity:0;
+    pointer-events:none;
+  }
+  #flash.active{ animation:flashPulse 1.15s ease forwards; }
+  @keyframes flashPulse{
+    0%{ opacity:0; }
+    35%{ opacity:1; }
+    100%{ opacity:0; }
+  }
+
+  /* ---------- INVITATION ---------- */
+  #invitation{
+    display:none;
+    position:relative;
+    width:100%;
+    min-height:100vh;
+    background:
+      radial-gradient(ellipse at top left, rgba(166,136,194,0.18), transparent 55%),
+      radial-gradient(ellipse at bottom right, rgba(166,136,194,0.18), transparent 55%),
+      var(--cream);
+    color:var(--purple-dark);
+    justify-content:center;
+    align-items:flex-start;
+    padding:26px 14px 60px;
+  }
+  #invitation.show{ display:flex; }
+
+  .petal{
+    position:fixed; top:-40px; z-index:2; pointer-events:none;
+    width:14px; height:14px;
+    background:linear-gradient(135deg, var(--purple-light), var(--purple-mid));
+    border-radius:0 60% 0 60%;
+    opacity:.75;
+    animation:fall linear infinite;
+  }
+  @keyframes fall{
+    0%{ transform:translateY(0) rotate(0deg); opacity:.8;}
+    100%{ transform:translateY(110vh) rotate(300deg); opacity:0;}
+  }
+
+  .frame-wrap{
+    position:relative;
+    max-width:520px; width:100%;
+  }
+  .corner-box{
+    position:absolute;
+    z-index:5; pointer-events:none;
+    user-select:none;
+  }
+  .corner-box img{ width:100%; height:auto; display:block; }
+  /* cada esquina conserva la proporción real del recorte que diste, solo cambia la escala */
+  .corner-box.tl{ top:-10px; left:-10px; width:160px; }
+  .corner-box.tr{ top:-10px; right:-10px; width:84px; }
+  .corner-box.bl{ bottom:-10px; left:-10px; width:85px; }
+  .corner-box.br{ bottom:-10px; right:-10px; width:150px; }
+  @media (max-width:420px){
+    .corner-box.tl{ width:120px; }
+    .corner-box.tr{ width:63px; }
+    .corner-box.bl{ width:64px; }
+    .corner-box.br{ width:112px; }
+  }
+
+  .card{
+    position:relative;
+    width:100%;
+    background:var(--cream);
+    padding:38px 26px 46px;
+    border:1px solid rgba(184,147,90,0.5);
+    box-shadow:0 20px 60px rgba(74,47,92,0.18);
+  }
+  .card::before{
+    content:"";
+    position:absolute; inset:12px;
+    border:1.5px solid var(--gold);
+    pointer-events:none;
+  }
+
+  @media (max-width:600px){
+    #invitation{ padding:0; }
+    .frame-wrap{ max-width:100%; }
+    .card{ box-shadow:none; border-left:none; border-right:none; min-height:100vh; }
+  }
+
+  .inner{ position:relative; z-index:2; text-align:center; }
+
+  .emblem{
+    width:166px; height:166px;
+    margin:4px auto 20px;
+    border-radius:50%;
+    overflow:hidden;
+    background:var(--cream);
+    border:2px solid var(--purple-dark);
+    outline:1px solid var(--gold);
+    outline-offset:6px;
+    box-shadow:0 10px 26px rgba(74,47,92,0.22);
+  }
+  .emblem img{
+    width:100%; height:100%;
+    object-fit:cover; object-position:50% 48%;
+  }
+
+  h1.name{
+    font-family:'Great Vibes', cursive;
+    font-size:clamp(2.8rem,10vw,3.6rem);
+    color:var(--purple-dark);
+    margin-bottom:2px;
+  }
+  .event-type{
+    font-family:'Cinzel', serif;
+    letter-spacing:6px;
+    font-size:1.05rem;
+    color:var(--gold);
+    margin-bottom:20px;
+  }
+  .phrase{
+    font-size:clamp(1.15rem,4.2vw,1.32rem);
+    font-weight:500;
+    line-height:1.5;
+    color:var(--purple-dark);
+    margin:0 auto 24px;
+    max-width:340px;
+  }
+  .divider{
+    width:70px; height:1px;
+    background:var(--gold);
+    margin:0 auto 22px;
+  }
+
+  .date-block{
+    display:flex; align-items:center; justify-content:center;
+    gap:16px; margin-bottom:6px;
+  }
+  .date-block .day{
+    font-family:'Cinzel', serif;
+    font-size:3.4rem;
+    font-weight:600;
+    color:var(--purple-dark);
+    line-height:0.9;
+  }
+  .date-block .month{
+    font-family:'Cinzel', serif;
+    font-size:0.9rem;
+    letter-spacing:3px;
+    color:var(--gold);
+  }
+  .date-block .sep{
+    width:1px; height:64px;
+    background:var(--gold);
+  }
+  .date-block .right{
+    text-align:left;
+    font-family:'Cinzel', serif;
+    color:var(--purple-dark);
+  }
+  .date-block .right .weekday{
+    font-size:1.5rem; font-weight:600; letter-spacing:2px;
+    margin-bottom:4px;
+  }
+  .date-block .right .time{
+    font-size:0.78rem; letter-spacing:1.3px; color:var(--purple);
+    line-height:1.6;
+  }
+
+  .countdown{
+    margin:26px 0 8px;
+    display:flex; justify-content:center; gap:10px;
+  }
+  .countdown .box{
+    background:#fff;
+    border:1px solid var(--purple-light);
+    border-radius:6px;
+    width:62px; padding:8px 0;
+  }
+  .countdown .box .n{
+    font-family:'Cinzel', serif;
+    font-size:1.35rem;
+    font-weight:600;
+    color:var(--purple-dark);
+    display:block;
+  }
+  .countdown .box .l{
+    font-size:.62rem;
+    letter-spacing:1px;
+    color:var(--purple);
+    text-transform:uppercase;
+  }
+
+  .family{
+    margin:26px 0 4px;
+    font-size:.92rem;
+    line-height:1.7;
+  }
+  .family .tag{
+    font-family:'Cinzel', serif;
+    font-size:.66rem;
+    letter-spacing:2px;
+    color:var(--gold);
+    display:block;
+    margin-bottom:2px;
+  }
+  .family .names{
+    color:var(--purple-dark);
+    font-weight:500;
+  }
+  .family .block{ margin-bottom:14px; }
+
+  .hint{
+    font-size:.85rem;
+    color:var(--purple);
+    margin:24px 0 12px;
+    display:flex; align-items:center; justify-content:center; gap:7px;
+  }
+  .hint svg{ width:17px; height:17px; fill:var(--purple); transform:rotate(-8deg); }
+
+  .actions{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    margin-bottom:8px;
+  }
+  .actions a, .actions button{
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    border:none; background:none;
+    color:var(--purple-dark);
+  }
+  .actions .circle{
+    width:58px; height:58px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--purple-mid), var(--purple));
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 6px 14px rgba(124,90,150,0.35), inset 0 -3px 6px rgba(0,0,0,0.15);
+  }
+  .actions .circle svg{ width:24px; height:24px; fill:#fff; }
+  .actions .txt{
+    font-size:.72rem;
+    line-height:1.25;
+    color:var(--purple-dark);
+    font-weight:500;
+  }
+
+  footer.msg{
+    margin-top:36px;
+  }
+  footer.msg .thanks{
+    font-family:'Great Vibes', cursive;
+    font-size:2.1rem;
+    color:var(--purple-dark);
+  }
+  footer.msg .rsvp-note{
+    margin-top:10px;
+    font-size:.9rem;
+    color:var(--purple);
+  }
+  footer.msg .rsvp-note b{ color:var(--purple-dark); }
+
+  /* modal — mismo estilo que la tarjeta principal */
+  .modal-bg{
+    position:fixed; inset:0; z-index:80;
+    background:rgba(20,10,26,0.72);
+    display:none;
+    overflow-y:auto;
+  }
+  .modal-bg.show{ display:block; }
+  .modal-frame{
+    min-height:100%;
+    display:flex; align-items:center; justify-content:center;
+    padding:14px;
+  }
+  .modal{
+    position:relative;
+    width:80vw; height:60vh;
+    max-width:480px;
+    background:var(--cream);
+    padding:32px 22px 30px;
+    text-align:center;
+    border:1px solid rgba(184,147,90,0.5);
+    box-shadow:0 20px 60px rgba(0,0,0,0.3);
+    display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+    overflow-y:auto;
+  }
+  .modal::before{
+    content:"";
+    position:absolute; inset:10px;
+    border:1.5px solid var(--gold);
+    pointer-events:none;
+  }
+  .modal .corner-box.tl{ width:100px; }
+  .modal .corner-box.tr{ width:52px; }
+  .modal .corner-box.bl{ width:53px; }
+  .modal .corner-box.br{ width:94px; }
+
+  .modal-inner{ position:relative; z-index:2; width:100%; }
+  .modal .m-tag{
+    font-family:'Cinzel', serif;
+    font-size:.72rem;
+    letter-spacing:2.5px;
+    color:var(--gold);
+  }
+  .modal .m-title{
+    font-family:'Great Vibes', cursive;
+    font-size:clamp(1.9rem,8vw,2.5rem);
+    color:var(--purple-dark);
+    margin:6px 0 14px;
+  }
+  .modal .m-text{
+    font-size:1.05rem;
+    color:var(--purple-dark);
+    line-height:1.6;
+    max-width:280px;
+    margin:0 auto;
+  }
+  .modal .m-action{
+    margin-top:18px;
+    display:inline-block;
+    background:var(--purple-dark);
+    color:#fff;
+    border:none;
+    padding:11px 24px;
+    font-family:'Cinzel', serif;
+    font-size:.7rem;
+    letter-spacing:2px;
+    border-radius:30px;
+  }
+  .modal .close{
+    position:absolute; top:12px; right:12px; z-index:20;
+    background:var(--purple-dark);
+    color:#fff;
+    border:none;
+    width:30px; height:30px;
+    border-radius:50%;
+    font-size:15px;
+    line-height:1;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 3px 10px rgba(0,0,0,0.3);
+  }
+  /* ubicación */
+  .modal .m-map{
+    width:82%; height:190px;
+    border-radius:14px;
+    overflow:hidden;
+    margin:18px auto 4px;
+    position:relative;
+    cursor:pointer;
+    box-shadow:0 8px 22px rgba(74,47,92,0.25);
+    border:3px solid #fff;
+  }
+  .modal .m-map iframe{
+    width:100%; height:100%; border:0;
+    pointer-events:none;
+    filter:saturate(.9);
+  }
+  .modal .m-map .tap-hint{
+    position:absolute; inset:0;
+    display:flex; align-items:flex-end; justify-content:center;
+    background:linear-gradient(transparent 60%, rgba(0,0,0,0.35));
+    color:#fff; font-family:'Cinzel', serif; font-size:.62rem;
+    letter-spacing:1.5px; padding-bottom:8px;
+  }
+  /* vestimenta */
+  .modal .dress-img{
+    width:44%;
+    max-width:150px;
+    margin:14px auto 0;
+    display:block;
+    filter:drop-shadow(0 6px 14px rgba(74,47,92,0.25));
+  }
+
+  /* music toggle */
+  #musicBtn{
+    position:fixed; bottom:18px; right:18px; z-index:70;
+    width:52px; height:52px; border-radius:50%;
+    background:var(--purple-dark);
+    border:1px solid var(--gold-light);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 6px 18px rgba(0,0,0,0.3);
+  }
+  #musicBtn svg{ width:20px; height:20px; fill:#f3ead9; }
+  #musicBtn.spinning svg{ animation:spin 3.5s linear infinite; }
+  @keyframes spin{ from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+
+  @media (max-width:380px){
+    .actions{ gap:6px; }
+    .actions .circle{ width:52px; height:52px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ================= INTRO VIDEO ================= -->
+  <div id="intro">
+    <video id="introVideo" playsinline preload="auto" muted>
+      <source src="video%20inicio.mp4" type="video/mp4">
+    </video>
+    <div id="playOverlay">
+      <p class="label">Toca para abrir el sobre</p>
+    </div>
+  </div>
+
+  <!-- ================= FLASH TRANSITION ================= -->
+  <div id="flash"></div>
+
+  <!-- ================= INVITATION ================= -->
+  <div id="invitation">
+    <div class="frame-wrap">
+      <div class="corner-box tl"><img src="flor-tl.png" alt=""></div>
+      <div class="corner-box tr"><img src="flor-tr.png" alt=""></div>
+      <div class="corner-box bl"><img src="flor-bl.png" alt=""></div>
+      <div class="corner-box br"><img src="flor-br.png" alt=""></div>
+
+      <div class="card">
+      <div class="inner">
+        <div class="emblem">
+          <img src="emblema%20.png" alt="">
+        </div>
+
+        <h1 class="name">Maily Geraldine</h1>
+        <p class="event-type">XV AÑOS</p>
+
+        <p class="phrase">Hoy mi niñez se despide y mi historia continúa.<br>Acompáñame a celebrar este sueño hecho realidad.</p>
+
+        <div class="divider"></div>
+
+        <div class="date-block">
+          <div>
+            <div class="day">28</div>
+            <div class="month">NOVIEMBRE</div>
+          </div>
+          <div class="sep"></div>
+          <div class="right">
+            <div class="weekday">SÁBADO</div>
+            <div class="time">CEREMONIA · 6:00 PM</div>
+            <div class="time">RECEPCIÓN · 7:00 PM</div>
+          </div>
+        </div>
+
+        <div class="countdown" id="countdown">
+          <div class="box"><span class="n" id="cd-d">--</span><span class="l">Días</span></div>
+          <div class="box"><span class="n" id="cd-h">--</span><span class="l">Hrs</span></div>
+          <div class="box"><span class="n" id="cd-m">--</span><span class="l">Min</span></div>
+          <div class="box"><span class="n" id="cd-s">--</span><span class="l">Seg</span></div>
+        </div>
+
+        <div class="family">
+          <div class="block">
+            <span class="tag">CON LA BENDICIÓN DE MIS PADRES</span>
+            <span class="names">Javier Sánchez Colín &amp; Ana María Barrera Garduño</span>
+          </div>
+          <div class="block">
+            <span class="tag">MADRINA</span>
+            <span class="names">Fátima Ariana Barrera Garduño</span>
+          </div>
+        </div>
+
+        <p class="hint">Haz clic en los botones
+          <svg viewBox="0 0 24 24"><path d="M9 11.24V7.5a1.5 1.5 0 0 1 3 0v3.74a.5.5 0 0 0 .9.3l1.1-1.47a1.4 1.4 0 0 1 2.2 1.72l-2.62 4.1a3 3 0 0 1-2.53 1.39h-1.3a3 3 0 0 1-2.7-1.68l-1.4-2.85a1.2 1.2 0 0 1 2.02-1.29L9 11.24z"/></svg>
+        </p>
+
+        <div class="actions">
+          <button type="button" onclick="openModal('ubicacion')">
+            <span class="circle"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span>
+            <span class="txt">Lugar de<br>la fiesta</span>
+          </button>
+          <button type="button" onclick="openModal('confirmar')">
+            <span class="circle"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span>
+            <span class="txt">Confirmar<br>asistencia</span>
+          </button>
+          <button type="button" onclick="openModal('regalo')">
+            <span class="circle"><svg viewBox="0 0 24 24"><path d="M20 7h-2.18c.11-.31.18-.65.18-1a2.5 2.5 0 0 0-2.5-2.5c-1.03 0-1.93.62-2.36 1.5h-.02C12.69 4.12 11.79 3.5 10.76 3.5A2.5 2.5 0 0 0 8.26 6c0 .35.07.69.18 1H6a2 2 0 0 0-2 2v2h16V9a2 2 0 0 0-2-2zM10.76 5.5c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm4.74 2c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zM4 20a2 2 0 0 0 2 2h5v-9H4zm9-7v9h5a2 2 0 0 0 2-2v-7z"/></svg></span>
+            <span class="txt">Sugerencias<br>de regalo</span>
+          </button>
+          <button type="button" onclick="openModal('vestimenta')">
+            <span class="circle"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 3.5c-4.5 0-8 1.8-9.3 4.3-.4.8.1 1.7 1 1.7.4 0 .8-.2 1.4-.5.7 1.6 2.3 2.7 4.2 2.7.9 0 1.8-.3 2.5-.8-.3.6-.5 1.3-.5 2 0 .6.5 1.1 1.1 1.1h1.2c.6 0 1.1-.5 1.1-1.1 0-.7-.2-1.4-.5-2 .7.5 1.6.8 2.5.8 1.9 0 3.5-1.1 4.2-2.7.6.3 1 .5 1.4.5.9 0 1.4-.9 1-1.7C20 5.3 16.5 3.5 12 3.5zM7 9a1.3 1.3 0 1 1 0-2.6A1.3 1.3 0 0 1 7 9zm10 0a1.3 1.3 0 1 1 0-2.6A1.3 1.3 0 0 1 17 9z"/></svg></span>
+            <span class="txt">Código de<br>vestimenta</span>
+          </button>
+        </div>
+
+        <footer class="msg">
+          <p class="thanks">¡Te esperamos!</p>
+          <p class="rsvp-note">Confirma tu asistencia antes del<br><b>14 de noviembre</b> al <b>56 2762 8610</b></p>
+        </footer>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODALES ================= -->
+  <div class="modal-bg" id="modal-ubicacion">
+    <div class="modal-frame"><div class="modal">
+      <div class="corner-box tl"><img src="flor-tl.png" alt=""></div>
+      <div class="corner-box tr"><img src="flor-tr.png" alt=""></div>
+      <div class="corner-box bl"><img src="flor-bl.png" alt=""></div>
+      <div class="corner-box br"><img src="flor-br.png" alt=""></div>
+      <button class="close" onclick="closeModal('ubicacion')">✕</button>
+      <div class="modal-inner">
+        <span class="m-tag">UBICACIÓN</span>
+        <h3 class="m-title">Salón Jordán</h3>
+        <p class="m-text">Las Cruces 48, Barrio San Pedro,<br>Chimalhuacán, Estado de México</p>
+        <div class="m-map" onclick="window.open('https://www.google.com/maps/place/Sal%C3%B3n+de+Eventos+Jord%C3%A1n/@19.4216575,-98.950241,17z/data=!3m1!4b1!4m6!3m5!1s0x85d1e395b97b72eb:0x18c9125f30d3b0f9!8m2!3d19.4216575!4d-98.950241!16s%2Fg%2F11b6dkfk30','_blank')">
+          <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Sal%C3%B3n%20de%20Eventos%20Jord%C3%A1n%2C%20Las%20Cruces%2048%2C%20Barrio%20San%20Pedro%2C%20Chimalhuac%C3%A1n%2C%20Estado%20de%20M%C3%A9xico&output=embed"></iframe>
+          <span class="tap-hint">TOCA PARA ABRIR EN GOOGLE MAPS</span>
+        </div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="modal-bg" id="modal-confirmar">
+    <div class="modal-frame"><div class="modal">
+      <div class="corner-box tl"><img src="flor-tl.png" alt=""></div>
+      <div class="corner-box tr"><img src="flor-tr.png" alt=""></div>
+      <div class="corner-box bl"><img src="flor-bl.png" alt=""></div>
+      <div class="corner-box br"><img src="flor-br.png" alt=""></div>
+      <button class="close" onclick="closeModal('confirmar')">✕</button>
+      <div class="modal-inner">
+        <span class="m-tag">CONFIRMAR ASISTENCIA</span>
+        <h3 class="m-title">¡Cuenta conmigo!</h3>
+        <p class="m-text">Confirma tu asistencia antes del 14 de noviembre para reservarte tu lugar en esta noche tan especial.</p>
+        <a class="m-action" href="https://wa.me/525627628610?text=Hola%21%20Confirmo%20con%20gusto%20mi%20asistencia%20a%20los%20XV%20a%C3%B1os%20de%20Maily%20Geraldine" target="_blank" rel="noopener">CONFIRMAR POR WHATSAPP</a>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="modal-bg" id="modal-regalo">
+    <div class="modal-frame"><div class="modal">
+      <div class="corner-box tl"><img src="flor-tl.png" alt=""></div>
+      <div class="corner-box tr"><img src="flor-tr.png" alt=""></div>
+      <div class="corner-box bl"><img src="flor-bl.png" alt=""></div>
+      <div class="corner-box br"><img src="flor-br.png" alt=""></div>
+      <button class="close" onclick="closeModal('regalo')">✕</button>
+      <div class="modal-inner">
+        <span class="m-tag">SUGERENCIAS DE REGALO</span>
+        <h3 class="m-title">Tu presencia es mi regalo</h3>
+        <p class="m-text">Tu presencia es lo más importante. Si deseas obsequiarme algo, cualquier regalo será aceptado con mucho cariño.</p>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="modal-bg" id="modal-vestimenta">
+    <div class="modal-frame"><div class="modal">
+      <div class="corner-box tl"><img src="flor-tl.png" alt=""></div>
+      <div class="corner-box tr"><img src="flor-tr.png" alt=""></div>
+      <div class="corner-box bl"><img src="flor-bl.png" alt=""></div>
+      <div class="corner-box br"><img src="flor-br.png" alt=""></div>
+      <button class="close" onclick="closeModal('vestimenta')">✕</button>
+      <div class="modal-inner">
+        <span class="m-tag">CÓDIGO DE VESTIMENTA</span>
+        <h3 class="m-title">Ven cómodo</h3>
+        <p class="m-text">Ven vestido como más te sientas cómodo o cómoda.</p>
+        <img class="dress-img" src="vestimenta.png" alt="">
+      </div>
+    </div></div>
+  </div>
+
+  <!-- ================= MUSIC ================= -->
+  <button id="musicBtn" onclick="toggleMusic()" aria-label="Reproducir música">
+    <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3z"/></svg>
+  </button>
+  <audio id="bgMusic" src="Bridgerton%20Opening%20Credits%20%20Main%20Title%20Theme%20%28Audio%29%20%5BBRIDGERTON%20-%20SOUNDTRACK%5D.mp3" loop preload="auto"></audio>
+
+<script>
+  // ---------- INTRO VIDEO ----------
+  // Pon esto en false cuando quieras que el video de inicio vuelva a mostrarse.
+  const SKIP_INTRO = false;
+
+  const intro = document.getElementById('intro');
+  const introVideo = document.getElementById('introVideo');
+  const playOverlay = document.getElementById('playOverlay');
+  const flash = document.getElementById('flash');
+  const invitation = document.getElementById('invitation');
+
+  if(SKIP_INTRO){
+    intro.style.display = 'none';
+    invitation.classList.add('show');
+    spawnPetals();
+  } else {
+    intro.addEventListener('click', () => {
+      introVideo.play().catch(()=>{});
+      playOverlay.classList.add('hide');
+      tryStartMusic();
+    }, { once:true });
+
+    introVideo.addEventListener('ended', revealInvitation);
+  }
+
+  function revealInvitation(){
+    flash.classList.add('active');
+    setTimeout(() => {
+      intro.style.display = 'none';
+      invitation.classList.add('show');
+      spawnPetals();
+    }, 380);
+    setTimeout(() => { flash.classList.remove('active'); }, 1200);
+    tryStartMusic();
+  }
+
+  // ---------- PETALS ----------
+  function spawnPetals(){
+    for(let i=0;i<16;i++){
+      const p = document.createElement('div');
+      p.className='petal';
+      p.style.left = Math.random()*100+'vw';
+      p.style.animationDuration = (8+Math.random()*8)+'s';
+      p.style.animationDelay = (Math.random()*10)+'s';
+      p.style.opacity = 0.4 + Math.random()*0.5;
+      document.body.appendChild(p);
+    }
+  }
+
+  // ---------- COUNTDOWN ----------
+  const target = new Date(2026,10,28,18,0,0);
+  function updateCountdown(){
+    const now = new Date();
+    let diff = target - now;
+    if(diff < 0) diff = 0;
+    const d = Math.floor(diff/(1000*60*60*24));
+    const h = Math.floor((diff/(1000*60*60))%24);
+    const m = Math.floor((diff/(1000*60))%60);
+    const s = Math.floor((diff/1000)%60);
+    document.getElementById('cd-d').textContent = String(d).padStart(2,'0');
+    document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+  }
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  // ---------- MODALES ----------
+  function openModal(key){
+    document.getElementById('modal-'+key).classList.add('show');
+  }
+  function closeModal(key){
+    document.getElementById('modal-'+key).classList.remove('show');
+  }
+  document.querySelectorAll('.modal-bg').forEach(bg=>{
+    bg.addEventListener('click', (e)=>{
+      if(e.target === bg || e.target.classList.contains('modal-frame')) bg.classList.remove('show');
+    });
+  });
+
+  // ---------- MUSIC (archivo mp3 local) ----------
+  const bgMusic = document.getElementById('bgMusic');
+  let musicPlaying = false;
+
+  function tryStartMusic(){
+    if(musicPlaying) return;
+    bgMusic.play().then(()=>{
+      musicPlaying = true;
+      document.getElementById('musicBtn').classList.add('spinning');
+    }).catch(()=>{});
+  }
+
+  function toggleMusic(){
+    const btn = document.getElementById('musicBtn');
+    if(musicPlaying){
+      bgMusic.pause();
+      musicPlaying = false;
+      btn.classList.remove('spinning');
+    }else{
+      bgMusic.play().then(()=>{
+        musicPlaying = true;
+        btn.classList.add('spinning');
+      }).catch(()=>{});
+    }
+  }
+</script>
+</body>
+</html>
